@@ -63,7 +63,7 @@ describe('session utils', () => {
       expect(redisSet).toHaveBeenCalledWith(
         `${SESSION_PREFIX}${sessionId}`,
         token,
-        { EX: ttl },
+        { expiration: { type: 'EX', value: ttl } },
       )
     })
 
@@ -78,7 +78,7 @@ describe('session utils', () => {
       expect(redisSet).toHaveBeenCalledWith(
         `${SESSION_PREFIX}${sessionId}`,
         token,
-        { EX: expect.any(Number) as number },
+        { expiration: { type: 'EX', value: expect.any(Number) as number } },
       )
     })
   })

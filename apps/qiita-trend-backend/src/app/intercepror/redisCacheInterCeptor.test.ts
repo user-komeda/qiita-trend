@@ -69,7 +69,7 @@ describe(RedisCacheInterceptor, () => {
       'public-response-cache:/public/items',
       JSON.stringify(responseBody),
       {
-        EX: 60 * 60 * 24,
+        expiration: { type: 'EX', value: 60 * 60 * 24 },
       },
     )
   })

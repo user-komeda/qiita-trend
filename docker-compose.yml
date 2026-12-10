@@ -24,7 +24,6 @@ services:
     ports:
       - "3200:3200"
   db:
-    container_name: db
     image: postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
     restart: always
     environment:
@@ -32,12 +31,11 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "15432:5432"
+      - "55432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
   redis:
     image: redis:8.8@sha256:4c7ecf5d14207f5baf8e140ab428a54ae5cf2a0411956f75deb0ef89d3cb4fda
-    container_name: redis
     command: >
       redis-server
       --appendonly yes

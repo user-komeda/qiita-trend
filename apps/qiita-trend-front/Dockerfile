@@ -1,4 +1,4 @@
-FROM ghcr.io/user-komeda/docker_node:sha-fefe12b@sha256:bf92ea16fd95f3d02a1726f2c10cec618af4f0d0a67b2ea02c1dcd8f350a971e AS base
+FROM ghcr.io/user-komeda/docker_node:sha-b79b8f3@sha256:c7dab7feda9e951d97591be390ad56d8b27ac0ca90450227805ba110a08e29c3 AS base
 
 FROM base AS builder
 WORKDIR /app

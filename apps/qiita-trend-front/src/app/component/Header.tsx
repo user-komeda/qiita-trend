@@ -7,7 +7,7 @@ import {
   CssBaseline,
   Stack,
 } from '@mui/material'
-import React, { ReactNode } from 'react'
+import { ReactNode } from 'react'
 
 interface Props {
   title: string

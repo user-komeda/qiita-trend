@@ -28,7 +28,9 @@ export const saveSessionToken = async (
   token: string,
   ttlSec: number = SESSION_MAX_AGE_SEC,
 ): Promise<void> => {
-  await redisSet(`${SESSION_PREFIX}${sessionId}`, token, { EX: ttlSec })
+  await redisSet(`${SESSION_PREFIX}${sessionId}`, token, {
+    expiration: { type: 'EX', value: ttlSec },
+  })
 }
 
 /**

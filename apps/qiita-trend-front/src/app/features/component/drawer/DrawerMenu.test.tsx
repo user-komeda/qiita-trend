@@ -1,5 +1,4 @@
 import { render, fireEvent, screen } from '@testing-library/react'
-import React from 'react'
 import { describe, expect, vi, test } from 'vitest'
 
 import DrawerMenu from '@/app/features/component/drawer/DrawerMenu'

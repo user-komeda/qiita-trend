@@ -36,7 +36,7 @@ describe(RedisStore, () => {
 
     const key = 'test-key'
     const value = 'test-value'
-    const options = { EX: 10 }
+    const options: SetOptions = { expiration: { type: 'EX', value: 10 } }
 
     await redisStore.set(key, value, options)
 

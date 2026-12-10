@@ -1,5 +1,4 @@
 import { Drawer } from '@mui/material'
-import React from 'react'
 
 import AccordionMenu from '@/app/features/component/drawer/AccordionMenu'
 
