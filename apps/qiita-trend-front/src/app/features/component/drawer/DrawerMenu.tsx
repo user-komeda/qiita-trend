@@ -1,5 +1,4 @@
 'use client'
-import React from 'react'
 
 import WrapDrawer from '@/app/component/WrapDrawer'
 import MobileDrawerMenu from '@/app/features/component/drawer/MobileDrawer'

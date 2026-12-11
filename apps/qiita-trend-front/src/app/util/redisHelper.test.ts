@@ -41,10 +41,12 @@ describe('redisHelper', () => {
 
     const mockedSet = vi.mocked(mockSet)
     mockedSet.mockResolvedValue('OK')
-    await redisSet('key', 'value', { EX: 10 })
+    await redisSet('key', 'value', { expiration: { type: 'EX', value: 10 } })
 
     expect(getRedisClient).toHaveBeenCalledWith()
-    expect(mockedSet).toHaveBeenCalledWith('key', 'value', { EX: 10 })
+    expect(mockedSet).toHaveBeenCalledWith('key', 'value', {
+      expiration: { type: 'EX', value: 10 },
+    })
   })
 
   test('redisDelが正しく呼び出されること', async () => {

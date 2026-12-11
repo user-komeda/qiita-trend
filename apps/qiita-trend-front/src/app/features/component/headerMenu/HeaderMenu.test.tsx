@@ -2,7 +2,6 @@ import { createTheme, ThemeProvider } from '@mui/material/styles'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom'
-import React from 'react'
 import { describe, expect, test } from 'vitest'
 
 import HeaderMenu from '@/app/features/component/headerMenu/HeaderMenu'

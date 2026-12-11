@@ -9,6 +9,10 @@ import { Observable, from, of, switchMap, tap } from 'rxjs'
 import { RedisStore } from '@/app/redisStore'
 
 const DEFAULT_PUBLIC_CACHE_TTL_SECONDS = 60 * 60 * 24
+const cacheExpiration = {
+  type: 'EX' as const,
+  value: DEFAULT_PUBLIC_CACHE_TTL_SECONDS,
+}
 
 @Injectable()
 export class RedisCacheInterceptor implements NestInterceptor {
@@ -35,7 +39,7 @@ export class RedisCacheInterceptor implements NestInterceptor {
         return next.handle().pipe(
           tap((responseBody) => {
             void this.redisStore.set(cacheKey, JSON.stringify(responseBody), {
-              EX: DEFAULT_PUBLIC_CACHE_TTL_SECONDS,
+              expiration: cacheExpiration,
             })
           }),
         )
