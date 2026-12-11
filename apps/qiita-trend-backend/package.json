@@ -39,8 +39,8 @@
   "devDependencies": {
     "@darraghor/eslint-plugin-nestjs-typed": "7.5.10",
     "@nestjs/cli": "12.0.15",
-    "@nestjs/schematics": "12.0.16",
-    "@nestjs/testing": "12.6.0",
+    "@nestjs/schematics": "12.0.17",
+    "@nestjs/testing": "12.6.3",
     "@qiita-trend/eslint": "workspace:*",
     "@qiita-trend/tsconfig": "workspace:*",
     "@swc/cli": "0.8.2",
