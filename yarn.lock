@@ -2703,7 +2703,7 @@ __metadata:
     eslint-plugin-unused-imports: "npm:4.4.1"
     typescript-eslint: "npm:8.74.0"
   peerDependencies:
-    eslint: 9.39.4
+    eslint: 9.39.5
     typescript: 6.0.3
     vitest: 4.1.8
   languageName: unknown
