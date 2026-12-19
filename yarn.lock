@@ -3570,44 +3570,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turbo/darwin-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/darwin-64@npm:2.11.14"
+"@turbo/darwin-64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/darwin-64@npm:2.11.16"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/darwin-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/darwin-arm64@npm:2.11.14"
+"@turbo/darwin-arm64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/darwin-arm64@npm:2.11.16"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/linux-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/linux-64@npm:2.11.14"
+"@turbo/linux-64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/linux-64@npm:2.11.16"
   conditions: (os=android | os=linux) & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/linux-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/linux-arm64@npm:2.11.14"
+"@turbo/linux-arm64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/linux-arm64@npm:2.11.16"
   conditions: (os=android | os=linux) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/windows-64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/windows-64@npm:2.11.14"
+"@turbo/windows-64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/windows-64@npm:2.11.16"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/windows-arm64@npm:2.11.14":
-  version: 2.11.14
-  resolution: "@turbo/windows-arm64@npm:2.11.14"
+"@turbo/windows-arm64@npm:2.11.16":
+  version: 2.11.16
+  resolution: "@turbo/windows-arm64@npm:2.11.16"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -9923,7 +9923,7 @@ __metadata:
     infisicalLauncher: "git+ssh://git@github.com:user-komeda/infisicalLauncher.git"
     jose: "npm:^6.3.0"
     lefthook: "npm:2.3.3"
-    turbo: "npm:2.11.14"
+    turbo: "npm:2.11.16"
   languageName: unknown
   linkType: soft
 
@@ -11377,16 +11377,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo@npm:2.11.14":
-  version: 2.11.14
-  resolution: "turbo@npm:2.11.14"
+"turbo@npm:2.11.16":
+  version: 2.11.16
+  resolution: "turbo@npm:2.11.16"
   dependencies:
-    "@turbo/darwin-64": "npm:2.11.14"
-    "@turbo/darwin-arm64": "npm:2.11.14"
-    "@turbo/linux-64": "npm:2.11.14"
-    "@turbo/linux-arm64": "npm:2.11.14"
-    "@turbo/windows-64": "npm:2.11.14"
-    "@turbo/windows-arm64": "npm:2.11.14"
+    "@turbo/darwin-64": "npm:2.11.16"
+    "@turbo/darwin-arm64": "npm:2.11.16"
+    "@turbo/linux-64": "npm:2.11.16"
+    "@turbo/linux-arm64": "npm:2.11.16"
+    "@turbo/windows-64": "npm:2.11.16"
+    "@turbo/windows-arm64": "npm:2.11.16"
   dependenciesMeta:
     "@turbo/darwin-64":
       optional: true
@@ -11402,7 +11402,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10c0/18e45fa882faa1e63c4b504f84cb471de89d09f6f63510de100480b730859c163d980a4481f416deb63150eea1c11bde6321dc45ae12c99b92af02aa3956952c
+  checksum: 10c0/456ee65a903052e2d6c0a3214ec254d5acaa070568c7357e6eff73371d9a26b24b9573dba91c30387dce7913c1d2ae0644a851985d940b7c62782d99e03decc7
   languageName: node
   linkType: hard
 
