@@ -2420,10 +2420,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/env@npm:16.5.2, @next/env@npm:^16.5.0":
+"@next/env@npm:16.5.2":
   version: 16.5.2
   resolution: "@next/env@npm:16.5.2"
   checksum: 10c0/ead19467f8d05fbf44e9f18a1adbadf3e565b04373e3eb6253b52e4b17c9fe773b2fb4699fae059bb534c66a907c2a4a543284ae11f9e97738c3a7f7be471155
+  languageName: node
+  linkType: hard
+
+"@next/env@npm:^16.5.0":
+  version: 16.5.3
+  resolution: "@next/env@npm:16.5.3"
+  checksum: 10c0/a8ae88ad8107b78240f859c4d36ab156ce38f8f7b9e1a64c53895d1342f280fd4330c3da3763b2db9fc384888113d9ce84721382134518ee9f4fc71f7ef77c5a
   languageName: node
   linkType: hard
 
