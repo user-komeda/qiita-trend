@@ -33,6 +33,8 @@ WORKDIR /app
 COPY --from=installer /app/apps/qiita-trend-backend/package.json /app/package.json
 COPY --from=installer /app/node_modules/ /app/node_modules/
 COPY --from=installer /app/apps/qiita-trend-backend/dist/ /app/dist/
+COPY --from=installer /app/apps/qiita-trend-backend/script/ /app/script/
+COPY --from=installer /app/apps/qiita-trend-backend/tsconfig.json /app/tsconfig.json
 
 COPY .env* ./
 
@@ -40,4 +42,4 @@ USER 1001:1001
 
 
 
-CMD ["node", "./node_modules/infisicalLauncher/dist/index.cjs", "--path=/qiitaTrend/nest", "--", "node", "dist/main.js"]
+CMD ["node", "script/with-infisical.cjs", "--path=/qiitaTrend/nest", "--", "node", "script/start.cjs"]

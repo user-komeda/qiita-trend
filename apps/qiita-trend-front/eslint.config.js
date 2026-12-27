@@ -27,7 +27,7 @@ export default tseslint.config(
     ],
   },
   {
-    files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -60,10 +60,6 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
-    extends: [tseslint.configs.disableTypeChecked],
-  },
-  {
     files: ['**/*.test.ts', '**/*.test.tsx'],
     extends: [...vitestConfig, testingLibrary.configs['flat/react']],
     rules: {
@@ -71,7 +67,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['tests/**'],
+    files: ['tests/**/*.{ts,tsx}'],
     extends: [playwright.configs['flat/recommended']],
     rules: {
       // Customize Playwright rules

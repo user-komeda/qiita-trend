@@ -5,7 +5,7 @@ import { LoginController, LoginDto } from './login.controller'
 
 import { LoginService } from '@/public/login/domain/login.service'
 
-describe(LoginController, () => {
+describe('login controller behavior', () => {
   let controller: LoginController
   let service: LoginService
 

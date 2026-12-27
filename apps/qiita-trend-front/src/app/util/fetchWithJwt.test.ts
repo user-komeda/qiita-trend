@@ -19,7 +19,7 @@ vi.mock(import('./jwt'), () => ({
 }))
 
 // eslint-disable-next-line max-lines-per-function
-describe(fetchWithJwt, () => {
+describe('fetch with jwt behavior', () => {
   const setupMocks = (sessionId: string | undefined) => {
     const mockCookieStore = {
       get: vi

@@ -8,13 +8,16 @@ import { AppModule } from '@/app/module/app/app.module'
 
 describe('loginController (e2e)', () => {
   let app: INestApplication
+  let appCreated: boolean
 
   beforeAll(async () => {
+    appCreated = false
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile()
 
     app = moduleFixture.createNestApplication()
+    appCreated = true
     app.useGlobalPipes(
       new ValidationPipe({ stopAtFirstError: true, forbidUnknownValues: true }),
     )
@@ -22,7 +25,9 @@ describe('loginController (e2e)', () => {
   })
 
   afterAll(async () => {
-    await app.close()
+    if (appCreated) {
+      await app.close()
+    }
   })
 
   describe('pOST /public/login', () => {

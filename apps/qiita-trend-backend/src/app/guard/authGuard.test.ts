@@ -10,7 +10,7 @@ import {
   REQUEST_QIITA_TOKEN,
 } from '@/const'
 
-describe(AuthGuard, () => {
+describe('auth guard behavior', () => {
   let authGuard: AuthGuard
   let redisStore: RedisStore
 

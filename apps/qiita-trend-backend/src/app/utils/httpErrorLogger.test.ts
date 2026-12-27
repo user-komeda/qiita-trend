@@ -13,7 +13,7 @@ import { HttpErrorLogger } from '@/utils/httpErrorLogger'
 type ResponseRejectedHandler = (error: unknown) => Promise<never>
 
 // eslint-disable-next-line max-lines-per-function
-describe(HttpErrorLogger, () => {
+describe('http error logger behavior', () => {
   let rejectedHandler: ResponseRejectedHandler
   let httpService: HttpService
   let loggerErrorSpy: ReturnType<typeof vi.spyOn>

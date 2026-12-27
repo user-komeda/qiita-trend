@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import getLastDate from '@/app/util/getLastDate'
 
-describe(getLastDate, () => {
+describe('last date calculation behavior', () => {
   test('should return 31 for January', () => {
     expect.hasAssertions()
     expect(getLastDate(2023, 1)).toBe(31)

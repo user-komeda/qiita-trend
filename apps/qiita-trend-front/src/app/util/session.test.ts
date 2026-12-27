@@ -28,7 +28,7 @@ describe('session utils', () => {
     vi.clearAllMocks()
   })
 
-  describe(generateSessionId, () => {
+  describe('session id generation behavior', () => {
     test('指定された長さのsessionIdを生成すること', () => {
       expect.hasAssertions()
 
@@ -50,7 +50,7 @@ describe('session utils', () => {
     })
   })
 
-  describe(saveSessionToken, () => {
+  describe('session token saving behavior', () => {
     test('正しい引数でredisSetを呼び出すこと', async () => {
       expect.hasAssertions()
 
@@ -83,7 +83,7 @@ describe('session utils', () => {
     })
   })
 
-  describe(getSessionToken, () => {
+  describe('session token retrieval behavior', () => {
     test('正しいキーでredisGetを呼び出すこと', async () => {
       expect.hasAssertions()
 
@@ -98,7 +98,7 @@ describe('session utils', () => {
     })
   })
 
-  describe(deleteSession, () => {
+  describe('session deletion behavior', () => {
     test('正しいキーでredisDelを呼び出すこと', async () => {
       expect.hasAssertions()
 

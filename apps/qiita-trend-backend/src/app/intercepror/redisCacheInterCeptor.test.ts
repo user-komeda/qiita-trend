@@ -8,7 +8,7 @@ import { RedisCacheInterceptor } from '@/app/intercepror/redisCacheInterCeptor'
 import { RedisStore } from '@/app/redisStore'
 
 // eslint-disable-next-line max-lines-per-function
-describe(RedisCacheInterceptor, () => {
+describe('redis cache interceptor behavior', () => {
   let redisStore: {
     get: ReturnType<typeof vi.fn>
     set: ReturnType<typeof vi.fn>

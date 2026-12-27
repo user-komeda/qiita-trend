@@ -7,7 +7,15 @@ import { describe, expect, beforeEach, vi, test } from 'vitest'
 
 import { LoginService } from './login.service'
 
-describe(LoginService, () => {
+const getConfigValue = (configValues: Record<string, string>, key: string) => {
+  if (key in configValues) {
+    return configValues[key]
+  }
+
+  return null
+}
+
+describe('login service behavior', () => {
   let service: LoginService
   let httpService: HttpService
   let configService: ConfigService
@@ -52,10 +60,12 @@ describe(LoginService, () => {
       const clientId = 'client_id'
       const clientSecret = 'client_secret'
 
+      const configValues: Record<string, string> = {
+        CLIENT_ID: clientId,
+        CLIENT_SECRET: clientSecret,
+      }
       vi.spyOn(configService, 'get').mockImplementation((key: string) => {
-        if (key === 'CLIENT_ID') return clientId
-        if (key === 'CLIENT_SECRET') return clientSecret
-        return null
+        return getConfigValue(configValues, key)
       })
 
       const result: AxiosResponse = {

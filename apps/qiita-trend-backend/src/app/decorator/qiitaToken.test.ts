@@ -5,7 +5,7 @@ import { QiitaToken } from './qiitaToken'
 
 import { REQUEST_QIITA_TOKEN } from '@/const'
 
-describe(QiitaToken, () => {
+describe('qiita token decorator behavior', () => {
   test('should return the qiita token from request', () => {
     expect.hasAssertions()
     // 実際には 12-13 行目を通したい。

@@ -8,15 +8,26 @@ import createJwt from '../helper/createJwt'
 import { AppModule } from '@/app/module/app/app.module'
 import { TagData } from '@/types/tagData'
 
+const isTaggedItem = (item: ItemsDetailSchemaType) => {
+  return (
+    typeof item.id === 'string' &&
+    typeof item.title === 'string' &&
+    typeof item.url === 'string'
+  )
+}
+
 describe('tagsItemController (e2e)', () => {
   let app: INestApplication
+  let appCreated: boolean
 
   beforeAll(async () => {
+    appCreated = false
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile()
 
     app = moduleFixture.createNestApplication()
+    appCreated = true
     app.useGlobalPipes(
       new ValidationPipe({ stopAtFirstError: true, forbidUnknownValues: true }),
     )
@@ -24,7 +35,9 @@ describe('tagsItemController (e2e)', () => {
   })
 
   afterAll(async () => {
-    await app.close()
+    if (appCreated) {
+      await app.close()
+    }
   })
 
   describe('gET /public/tags/:tagId/items', () => {
@@ -54,13 +67,7 @@ describe('tagsItemController (e2e)', () => {
       expect(Array.isArray(body)).toBe(true)
       // タグに関連する記事は存在するはず
       expect(body.length).toBeGreaterThan(0)
-      expect(body[0]).toSatisfy((item: ItemsDetailSchemaType) => {
-        return (
-          typeof item.id === 'string' &&
-          typeof item.title === 'string' &&
-          typeof item.url === 'string'
-        )
-      })
+      expect(body[0]).toSatisfy(isTaggedItem)
     })
 
     test('should return 400 when tagId is empty', async () => {

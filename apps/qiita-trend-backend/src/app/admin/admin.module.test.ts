@@ -3,7 +3,7 @@ import { describe, test, expect } from 'vitest'
 
 import { AdminModule } from './admin.module'
 
-describe(AdminModule, () => {
+describe('admin module setup', () => {
   test('should compile the module', async () => {
     expect.hasAssertions()
 

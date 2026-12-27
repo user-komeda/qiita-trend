@@ -8,7 +8,7 @@ import { JwtGuard } from './jwtGuard'
 import { JWT_AUDIENCE, JWT_ISSUER, REQUEST_SESSION_ID } from '@/const'
 
 /* eslint-disable max-lines-per-function */
-describe(JwtGuard, () => {
+describe('jwt guard behavior', () => {
   let jwtGuard: JwtGuard
   let jwtService: JwtService
   let configService: ConfigService

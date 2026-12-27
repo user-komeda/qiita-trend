@@ -4,7 +4,7 @@ import { RequireSession } from './requireSession'
 
 import { REQUIRE_SESSION } from '@/const'
 
-describe(RequireSession, () => {
+describe('require session decorator behavior', () => {
   test('should set the REQUIRE_SESSION metadata to true', () => {
     expect.hasAssertions()
 
