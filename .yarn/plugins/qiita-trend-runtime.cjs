@@ -6,6 +6,10 @@ module.exports = {
     const { npath } = require(`@yarnpkg/fslib`);
 
     const assertNodeVersion = (project) => {
+      if (project.topLevelWorkspace?.manifest.name !== `qiita-trend`) {
+        return;
+      }
+
       const projectRoot = npath.fromPortablePath(project.cwd);
       const requiredVersion = fs.readFileSync(path.join(projectRoot, `.nvmrc`), `utf8`).trim();
       const actualVersion = process.versions.node.split(`.`).slice(0, 2).join(`.`);
