@@ -5,6 +5,7 @@ import * as v from 'valibot'
 import { BASE_URL, ORIGIN } from '@/app/const/path'
 import { SESSION_MAX_AGE_SEC } from '@/app/const/sessionConfig'
 import fetchWithJwt from '@/app/util/fetchWithJwt'
+import { getServerEnv } from '@/app/util/serverEnv'
 import { generateSessionId, saveSessionToken } from '@/app/util/session'
 
 const tokenSchema = v.object({
@@ -84,7 +85,7 @@ const setResponseCookie = async (request: NextRequest, json: unknown) => {
     value: sessionId,
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: getServerEnv('NODE_ENV') === 'production',
     path: '/',
     maxAge: SESSION_MAX_AGE_SEC,
   })

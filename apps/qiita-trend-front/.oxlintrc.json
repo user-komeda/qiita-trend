@@ -10,9 +10,11 @@
   },
   "plugins": [
     "import",
+    "node",
     "typescript",
     "nextjs",
     "react",
+    "unicorn",
     "vitest"
   ],
   "jsPlugins": [
@@ -77,6 +79,12 @@
     "typescript/no-unnecessary-condition": "error",
     "typescript/prefer-optional-chain": "error",
     "no-useless-assignment": "error",
+    "node/no-process-env": "error",
+    "node/no-exports-assign": "error",
+    "node/no-new-require": "error",
+    "node/no-path-concat": "error",
+    "unicorn/no-process-exit": "error",
+    "unicorn/prefer-node-protocol": "error",
     "import/export": "error",
     "import-js/no-unresolved": "error",
     "import-js/order": [
@@ -537,6 +545,18 @@
       },
       "env": {
         "shared-node-browser": true
+      }
+    },
+    {
+      "files": [
+        "playwright.config.ts",
+        "src/app/const/path.ts",
+        "src/app/util/serverEnv.ts",
+        "src/**/*.test.{ts,tsx}",
+        "tests/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "node/no-process-env": "off"
       }
     }
   ]

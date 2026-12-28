@@ -1,17 +1,18 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Runtime versions
+
+- Use Node.js 26.15.x, as specified in `.nvmrc`.
+- Yarn is already pinned to 4.19.0 in the workspace manifests and `.yarnrc.yml`.
+- If Corepack is not installed with your Node.js distribution, install and enable it with `npm install --global corepack@0.34.5` and `corepack enable`.
+
 ## Getting Started
 
-First, run the development server:
+From the repository root, install dependencies and start the applications:
 
 ```bash
-npm run dev
-# or
+yarn install --immutable
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

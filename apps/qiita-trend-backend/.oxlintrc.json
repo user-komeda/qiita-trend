@@ -10,7 +10,9 @@
   },
   "plugins": [
     "import",
+    "node",
     "typescript",
+    "unicorn",
     "vitest"
   ],
   "jsPlugins": [
@@ -51,6 +53,13 @@
     "typescript/no-unnecessary-condition": "error",
     "typescript/prefer-optional-chain": "error",
     "no-useless-assignment": "error",
+    "node/no-process-env": "error",
+    "node/no-sync": "off",
+    "node/no-exports-assign": "error",
+    "node/no-new-require": "error",
+    "node/no-path-concat": "error",
+    "unicorn/no-process-exit": "error",
+    "unicorn/prefer-node-protocol": "error",
     "import/export": "error",
     "import-js/no-unresolved": "error",
     "import-js/order": [
@@ -403,6 +412,30 @@
         "afterEach": "writable",
         "onTestFailed": "writable",
         "onTestFinished": "writable"
+      }
+    },
+    {
+      "files": [
+        "src/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "node/no-sync": "error"
+      }
+    },
+    {
+      "files": [
+        "src/**/*.test.{ts,tsx}"
+      ],
+      "rules": {
+        "node/no-sync": "off"
+      }
+    },
+    {
+      "files": [
+        "test/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "node/no-process-env": "off"
       }
     }
   ]

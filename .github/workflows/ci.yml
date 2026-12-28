@@ -31,14 +31,19 @@ jobs:
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           package-manager-cache: false
 
-      - name: Enable Corepack
-        run: corepack enable
+      - name: Install and enable Corepack
+        run: |
+          npm install --global corepack@0.34.5
+          corepack enable
 
       - name: Check Yarn version
-        run: yarn --version
+        run: |
+          version="$(yarn --version)"
+          echo "$version"
+          test "$version" = "4.19.0"
 
       - name: Install SSH Key
         uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555
