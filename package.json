@@ -25,7 +25,7 @@
     "turbo": "2.11.17"
   },
   "resolutions": {
-    "tar": "8.2.0"
+    "tar": "8.2.1"
   },
   "engines": {
     "node": "26.15.x",

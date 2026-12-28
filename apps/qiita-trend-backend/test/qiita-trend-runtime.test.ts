@@ -21,11 +21,12 @@ type RuntimeHook = (project: RuntimeProject) => void
 const require = createRequire(
   path.join(process.cwd(), 'test', 'qiita-trend-runtime.test.ts'),
 )
-const runtimePlugin = require('../../../.yarn/plugins/qiita-trend-runtime.cjs') as {
-  factory: (
-    loadModule: (name: string) => unknown,
-  ) => { hooks: Record<HookName, RuntimeHook> }
-}
+const runtimePlugin =
+  require('../../../.yarn/plugins/qiita-trend-runtime.cjs') as {
+    factory: (loadModule: (name: string) => unknown) => {
+      hooks: Record<HookName, RuntimeHook>
+    }
+  }
 
 const hooks = runtimePlugin.factory((name) => {
   if (name === 'fs') {
@@ -35,7 +36,9 @@ const hooks = runtimePlugin.factory((name) => {
     return require('node:path')
   }
   if (name === '@yarnpkg/fslib') {
-    return { npath: { fromPortablePath: (portablePath: string) => portablePath } }
+    return {
+      npath: { fromPortablePath: (portablePath: string) => portablePath },
+    }
   }
   throw new Error(`Unexpected module: ${name}`)
 }).hooks
