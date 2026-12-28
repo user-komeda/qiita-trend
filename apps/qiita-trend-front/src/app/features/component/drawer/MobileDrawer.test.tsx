@@ -1,7 +1,7 @@
 /* eslint testing-library/no-node-access: 0 */
 
 import { createTheme, ThemeProvider } from '@mui/material/styles'
-import { render } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import MobileDrawerMenu from '@/app/features/component/drawer/MobileDrawer'
@@ -42,11 +42,13 @@ describe('mobile_drawer_menu component', () => {
         />
       </ThemeProvider>,
     )
-    const rootElement = document.querySelector('div[role="presentation"]')
+    const drawer = screen.getByRole('dialog')
 
-    expect(rootElement).toBeVisible()
+    expect(drawer).toBeVisible()
 
-    const allListItem = document.querySelectorAll('li')
+    const allListItem = within(drawer).getAllByRole('listitem', {
+      hidden: true,
+    })
 
     expect(allListItem).toHaveLength(12 * 11 + 4 + 11)
   })
@@ -63,8 +65,8 @@ describe('mobile_drawer_menu component', () => {
         />
       </ThemeProvider>,
     )
-    const rootElement = document.querySelector('div[role="presentation"]')
+    const drawer = screen.getByRole('dialog', { hidden: true })
 
-    expect(rootElement).not.toBeVisible()
+    expect(drawer).not.toBeVisible()
   })
 })

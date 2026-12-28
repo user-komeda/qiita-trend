@@ -1,7 +1,7 @@
 /* eslint testing-library/no-node-access: 0 */
 /* vitest/prefer-importing-vitest-globals: 0 */
 
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, test, vi } from 'vitest'
 
 import AccordionMenu from '@/app/features/component/drawer/AccordionMenu'
@@ -17,42 +17,42 @@ describe('accordion_menu component', () => {
     })
     render(<AccordionMenu />)
 
-    const div = screen.getByRole('presentation')
-    const list = div.children
-    const firstYear = list[0].querySelector('button')
-    const firstYearMonthList = list[0].children[1].querySelectorAll('li')
-    const endYear = list[list.length - 1].querySelector('button')
-    const endYearMonthList =
-      list[list.length - 1].children[1].querySelectorAll('li')
-    const otherYear = list[1].querySelector('button')
-    const otherYearMonthList = list[1].children[1].querySelectorAll('li')
+    const yearRegions = screen.getAllByRole('region', { hidden: true })
+    const yearButtons = ['2011', '2012', '2023'].map((year) => {
+      return screen.getByRole('button', { name: year })
+    })
 
-    assert(firstYearMonthList, firstYear?.textContent ?? '', '2011', 4)
+    expect(yearRegions).toHaveLength(13)
+    expect(yearButtons).toHaveLength(3)
+
+    const firstYearMonthList = within(yearRegions[0]).getAllByRole('listitem', {
+      hidden: true,
+    })
+    const endYearMonthList = within(
+      yearRegions[yearRegions.length - 1],
+    ).getAllByRole('listitem', { hidden: true })
+    const otherYearMonthList = within(yearRegions[1]).getAllByRole('listitem', {
+      hidden: true,
+    })
+
     checkMonthText(9, firstYearMonthList)
 
-    assert(endYearMonthList, endYear?.textContent ?? '', '2023', 11)
     checkMonthText(1, endYearMonthList)
 
-    assert(otherYearMonthList, otherYear?.textContent ?? '', '2012', 12)
+    expect([
+      firstYearMonthList.length,
+      endYearMonthList.length,
+      otherYearMonthList.length,
+    ]).toStrictEqual([4, 11, 12])
+
     checkMonthText(1, otherYearMonthList)
   })
 
-  const checkMonthText = (
-    startIndex = 1,
-    monthList: NodeListOf<HTMLLIElement>,
-  ): void => {
+  const checkMonthText = (startIndex = 1, monthList: HTMLElement[]): void => {
     monthList.forEach((month, index) => {
-      expect(month.textContent).toBe(`${(startIndex + index).toString()}月`)
+      expect(month).toHaveTextContent(
+        new RegExp(`^${(startIndex + index).toString()}月$`),
+      )
     })
-  }
-
-  const assert = (
-    element: NodeListOf<HTMLLIElement>,
-    checkYear: string,
-    year: string,
-    monthCount: number,
-  ) => {
-    expect(checkYear).toBe(year)
-    expect(element).toHaveLength(monthCount)
   }
 })

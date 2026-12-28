@@ -9,6 +9,17 @@ interface MockDrawerState {
   changeIsOpen: (flag: boolean) => void
 }
 
+const selectMockState = (
+  selector: ((state: MockDrawerState) => unknown) | undefined,
+  state: MockDrawerState,
+): unknown => {
+  if (selector === undefined) {
+    return state
+  }
+
+  return selector(state)
+}
+
 vi.mock(import('@/app/component/WrapDrawer'), () => ({
   default: () => <div data-testid="wrap-drawer">Wrap Drawer</div>,
 }))
@@ -47,11 +58,9 @@ describe('drawerMenu Component', () => {
       changeIsOpen,
     }
 
-    vi.mocked(useDrawerStore).mockImplementation(
-      (selector?: (state: MockDrawerState) => unknown) => {
-        return selector === undefined ? mockState : selector(mockState)
-      },
-    )
+    vi.mocked(useDrawerStore).mockImplementation((selector) => {
+      return selectMockState(selector, mockState)
+    })
 
     render(<DrawerMenu />)
 

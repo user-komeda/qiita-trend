@@ -15,7 +15,7 @@ export default tseslint.config(
     ignores: ['dist/**', 'coverage/**'],
   },
   {
-    files: ['./src/**/*.{mjs,ts,mts}', './test/**/*.{mjs,ts,mts}'],
+    files: ['./src/**/*.{ts,tsx}', './test/**/*.{ts,tsx}'],
     extends: [
       ...baseConfig,
       ...importConfig,

@@ -67,12 +67,11 @@ describe('login Redirect', () => {
   test('エラーケースのテスト', async () => {
     expect.hasAssertions()
 
-    setupMocks('expected-state')
-
     const cases = [
       {
         url: 'http://localhost:3000/api/login/redirect?code=test-code&state=wrong-state',
         expected: 'login=invalid_state',
+        mockState: 'expected-state',
       },
       {
         url: 'http://localhost:3000/api/login/redirect?error=access_denied&state=test-state',
@@ -92,7 +91,7 @@ describe('login Redirect', () => {
     ]
 
     for (const { url, expected, mockState } of cases) {
-      if (mockState) setupMocks(mockState)
+      setupMocks(mockState)
       const response = await GET(new NextRequest(url))
 
       expect(response.status).toBe(307)

@@ -24,7 +24,7 @@ vi.mock(import('redis'), () => ({
 }))
 
 /* eslint-disable max-lines-per-function */
-describe(RedisModule, () => {
+describe('redis module setup', () => {
   let module: TestingModule
   let mockRedisClient: MockRedisClient
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import useDrawerStore from '@/app/store/drawerStore'
 
-describe(useDrawerStore, () => {
+describe('drawer store initialization', () => {
   test('should initialize with isOpen as false', () => {
     expect.hasAssertions()
 

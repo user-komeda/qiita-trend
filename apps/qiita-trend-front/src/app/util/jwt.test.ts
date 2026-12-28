@@ -27,7 +27,7 @@ vi.mock(import('jose'), () => {
   } as unknown as Partial<typeof import('jose')>
 })
 
-describe(createJwt, () => {
+describe('jwt creation behavior', () => {
   const originalEnv = process.env
 
   beforeEach(() => {

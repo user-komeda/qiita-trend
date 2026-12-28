@@ -3,7 +3,7 @@ import { describe, expect, vi, beforeEach, test } from 'vitest'
 
 import { RedisStore } from './redisStore'
 
-describe(RedisStore, () => {
+describe('redis store behavior', () => {
   let redisStore: RedisStore
   let mockRedisClient: RedisClientType
 

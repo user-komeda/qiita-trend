@@ -1,4 +1,5 @@
 import { ValidationPipe } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import cookieParser from 'cookie-parser'
@@ -8,7 +9,8 @@ import { DEFAULT_PORT } from './const'
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule)
-  app.use(cookieParser(process.env.COOKIE_SECRET))
+  const config = app.get(ConfigService)
+  app.use(cookieParser(config.get<string>('COOKIE_SECRET')))
   app.useGlobalPipes(
     new ValidationPipe({
       stopAtFirstError: true,
@@ -17,7 +19,7 @@ async function bootstrap(): Promise<void> {
   )
   app.enableCors()
 
-  if (process.env.IS_ENABLE_SWAGGER === 'true') {
+  if (config.get<string>('IS_ENABLE_SWAGGER') === 'true') {
     // Swaggerの初期設定
     const config = new DocumentBuilder()
       .setTitle('Test API Project')

@@ -2,5 +2,9 @@
   "name": "@qiita-trend/tsconfig",
   "version": "0.0.0",
   "private": true,
+  "engines": {
+    "node": "26.15.x",
+    "yarn": "4.19.0"
+  },
   "packageManager": "yarn@4.19.0"
 }

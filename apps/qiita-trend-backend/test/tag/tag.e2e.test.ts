@@ -7,15 +7,32 @@ import createJwt from '../helper/createJwt'
 import { AppModule } from '@/app/module/app/app.module'
 import { TagData } from '@/types/tagData'
 
+const isTag = (tag: unknown): boolean => {
+  if (typeof tag !== 'object' || tag === null) {
+    return false
+  }
+
+  const candidate = tag as Partial<TagData>
+
+  return (
+    typeof candidate.id === 'string' &&
+    (typeof candidate.iconUrl === 'string' || candidate.iconUrl === null) &&
+    typeof candidate.itemsCount === 'number'
+  )
+}
+
 describe('tagController (e2e)', () => {
   let app: INestApplication
+  let appCreated: boolean
 
   beforeAll(async () => {
+    appCreated = false
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile()
 
     app = moduleFixture.createNestApplication()
+    appCreated = true
     app.useGlobalPipes(
       new ValidationPipe({ stopAtFirstError: true, forbidUnknownValues: true }),
     )
@@ -23,7 +40,9 @@ describe('tagController (e2e)', () => {
   })
 
   afterAll(async () => {
-    await app.close()
+    if (appCreated) {
+      await app.close()
+    }
   })
 
   describe('gET /public/tags', () => {
@@ -39,20 +58,7 @@ describe('tagController (e2e)', () => {
 
       expect(Array.isArray(body)).toBe(true)
       expect(body.length).toBeGreaterThan(0)
-      expect(body[0]).toSatisfy((tag: unknown) => {
-        if (typeof tag !== 'object' || tag === null) {
-          return false
-        }
-
-        const candidate = tag as Partial<TagData>
-
-        return (
-          typeof candidate.id === 'string' &&
-          (typeof candidate.iconUrl === 'string' ||
-            candidate.iconUrl === null) &&
-          typeof candidate.itemsCount === 'number'
-        )
-      })
+      expect(body[0]).toSatisfy(isTag)
     })
 
     test('should return 403 when jwt is invalid', async () => {

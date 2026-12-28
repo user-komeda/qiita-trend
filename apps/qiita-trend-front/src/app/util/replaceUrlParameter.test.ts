@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import replaceUrlParameter from '@/app/util/replaceUrlParameter'
 
-describe(replaceUrlParameter, () => {
+describe('url parameter replacement behavior', () => {
   test('should replace the key with the value in the URL', () => {
     expect.hasAssertions()
 

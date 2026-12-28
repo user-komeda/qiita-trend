@@ -13,7 +13,7 @@ vi.mock(import('redis'), () => ({
   createClient: mockCreateClient as unknown as typeof createClient,
 }))
 
-describe(AuthModule, () => {
+describe('auth module setup', () => {
   let module: TestingModule
 
   beforeEach(async () => {

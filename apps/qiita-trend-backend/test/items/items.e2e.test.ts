@@ -10,16 +10,41 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import createJwt from '../helper/createJwt'
 import { AppModule } from '@/app/module/app/app.module'
 
+const isItemDetails = (item: ItemsDetailSchemaType) => {
+  return (
+    typeof item.id === 'string' &&
+    typeof item.title === 'string' &&
+    typeof item.url === 'string' &&
+    typeof item.body === 'string' &&
+    typeof item.likes_count === 'number'
+  )
+}
+
+const isItemSummary = (item: ItemsDetailSchemaType) => {
+  return (
+    typeof item.id === 'string' &&
+    typeof item.title === 'string' &&
+    typeof item.body === 'string'
+  )
+}
+
+const matchesItemId = (item: ItemsDetailSchemaType, itemId: string) => {
+  return item.id === itemId && isItemSummary(item)
+}
+
 // eslint-disable-next-line max-lines-per-function
 describe('itemsController (e2e)', () => {
   let app: INestApplication
+  let appCreated: boolean
 
   beforeAll(async () => {
+    appCreated = false
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile()
 
     app = moduleFixture.createNestApplication()
+    appCreated = true
     app.useGlobalPipes(
       new ValidationPipe({ stopAtFirstError: true, forbidUnknownValues: true }),
     )
@@ -27,7 +52,9 @@ describe('itemsController (e2e)', () => {
   })
 
   afterAll(async () => {
-    await app.close()
+    if (appCreated) {
+      await app.close()
+    }
   })
 
   describe('get /public/items', () => {
@@ -44,15 +71,7 @@ describe('itemsController (e2e)', () => {
       expect(Array.isArray(body.items)).toBe(true)
       expect(body.items.length).toBeGreaterThan(0)
       expect(body.totalCount).toBeTypeOf('number')
-      expect(body.items[0]).toSatisfy((item: ItemsDetailSchemaType) => {
-        return (
-          typeof item.id === 'string' &&
-          typeof item.title === 'string' &&
-          typeof item.url === 'string' &&
-          typeof item.body === 'string' &&
-          typeof item.likes_count === 'number'
-        )
-      })
+      expect(body.items[0]).toSatisfy(isItemDetails)
     })
 
     test('should return 403 when jwt is invalid', async () => {
@@ -124,11 +143,7 @@ describe('itemsController (e2e)', () => {
       const body = response.body as unknown as ItemsDetailSchemaType
 
       expect(body).toSatisfy((item: ItemsDetailSchemaType) => {
-        return (
-          item.id === itemId &&
-          typeof item.title === 'string' &&
-          typeof item.body === 'string'
-        )
+        return matchesItemId(item, itemId)
       })
     })
 

@@ -1,9 +1,10 @@
 import { SignJWT } from 'jose'
 
 import { JWT_AUDIENCE, JWT_ISSUER, JWT_TTL } from '@/app/const/jw'
+import { getServerEnv } from '@/app/util/serverEnv'
 
 const getSecret = (): Uint8Array => {
-  const secret = process.env.JWT_SECRET
+  const secret = getServerEnv('JWT_SECRET')
   if (secret === undefined || secret === '') {
     throw new Error('JWT_SECRET is not configured')
   }
