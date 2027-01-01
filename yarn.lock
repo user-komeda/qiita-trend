@@ -10492,7 +10492,7 @@ __metadata:
     rxjs: "npm:^7.8.2"
     source-map-support: "npm:0.5.21"
     supertest: "npm:7.3.2"
-    ts-loader: "npm:10.0.0"
+    ts-loader: "npm:10.0.1"
     ts-node: "npm:10.9.2"
     tsconfig-paths: "npm:4.2.0"
     typescript: "npm:7.1.2"
@@ -11931,9 +11931,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ts-loader@npm:10.0.0":
-  version: 10.0.0
-  resolution: "ts-loader@npm:10.0.0"
+"ts-loader@npm:10.0.1":
+  version: 10.0.1
+  resolution: "ts-loader@npm:10.0.1"
   dependencies:
     picocolors: "npm:^1.1.1"
     picomatch: "npm:^4.0.0"
@@ -11945,7 +11945,7 @@ __metadata:
   peerDependenciesMeta:
     loader-utils:
       optional: true
-  checksum: 10c0/0434ad1038dd182ccd574a91c374cfed19aa2416ca857cdd8d8d6c031b7dfa91c0b7c7e9987ade7e28a8ae1c72f37557a456ca44d7adf180ea8cd4b24fdfa4d2
+  checksum: 10c0/4734a162edeecc81c083eab09dedad5adf81dd7c88ae9037a1ccd4567542ec3f583be56b64e73d63384febd9b51756bae72eda8afdc79dbfa05d45bb31d199a0
   languageName: node
   linkType: hard
 
