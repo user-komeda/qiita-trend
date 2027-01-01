@@ -41,7 +41,7 @@
     "@darraghor/eslint-plugin-nestjs-typed": "7.5.11",
     "@nestjs/cli": "12.1.0",
     "@nestjs/schematics": "12.1.0",
-    "@nestjs/testing": "12.7.6",
+    "@nestjs/testing": "12.8.0",
     "@qiita-trend/eslint": "workspace:*",
     "@qiita-trend/tsconfig": "workspace:*",
     "@swc/cli": "0.8.2",
